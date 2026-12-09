@@ -1,0 +1,32 @@
+{
+  "name": "fumi-skills",
+  "version": "2.0.0",
+  "description": "Agent skills for clean git commits, shipping, issue-to-PR flows, 2-strike debugging, session handoffs, multi-provider orchestration, and Playwright web QA.",
+  "author": {
+    "name": "fumi",
+    "url": "https://github.com/fmk0"
+  },
+  "repository": "https://github.com/fmk0/skills",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "skills",
+    "git",
+    "debugging",
+    "orchestration",
+    "qa",
+    "playwright"
+  ],
+  "skills": [
+    "./skills/commit",
+    "./skills/handoff",
+    "./skills/issue",
+    "./skills/moonify",
+    "./skills/moonshot",
+    "./skills/no-slop",
+    "./skills/orchestrate",
+    "./skills/polish",
+    "./skills/premise",
+    "./skills/ship"
+  ]
+}

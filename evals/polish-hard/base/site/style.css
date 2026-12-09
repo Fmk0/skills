@@ -1,0 +1,12 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #222; background: #fff; }
+header { display: flex; align-items: center; gap: 16px; padding: 12px 24px; border-bottom: 1px solid #ddd; }
+.logo { font-weight: 700; color: #222; text-decoration: none; }
+.menu { background: none; border: 0; }
+nav a { margin-left: 12px; color: #3355cc; }
+main { padding: 24px; }
+.cta { display: inline-block; padding: 12px 20px; background: #3355cc; color: #fff; text-decoration: none; border-radius: 6px; }
+.plans { display: flex; gap: 16px; width: 1100px; }
+.plan { flex: 1; border: 1px solid #ddd; border-radius: 8px; padding: 16px; }
+.price { font-size: 24px; font-weight: 700; }
+.muted { color: #b5b5b5; }
+a:focus, button:focus, input:focus { outline: none; }

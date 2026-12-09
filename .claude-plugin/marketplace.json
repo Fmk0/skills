@@ -1,0 +1,25 @@
+{
+  "name": "fumi",
+  "owner": {
+    "name": "fumi",
+    "url": "https://github.com/fmk0"
+  },
+  "description": "Personal agent skills for engineering workflows, multi-provider orchestration, and web QA.",
+  "plugins": [
+    {
+      "name": "fumi-skills",
+      "source": "./",
+      "description": "Agent skills for clean git commits, shipping, issue-to-PR flows, 2-strike debugging, session handoffs, multi-provider orchestration, and Playwright web QA.",
+      "category": "engineering",
+      "keywords": [
+        "engineering",
+        "skills",
+        "git",
+        "debugging",
+        "orchestration",
+        "qa",
+        "playwright"
+      ]
+    }
+  ]
+}

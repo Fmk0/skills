@@ -1,0 +1,19 @@
+{
+  "name": "Example site",
+  "about": "One paragraph the personas read before they start: what the site is, who it is for, what a visitor can do here, and any vocabulary a newcomer would not know.",
+  "url": "http://localhost:3000",
+  "start": "",
+  "stop": "",
+  "reset": "",
+  "known_limits": "List environment limits here that must not be reported as product bugs: no email delivery, stub payments, seeded demo data, missing workers, unconfigured integrations.",
+  "signup": "Sign up with persona-{NN}@example.com if the site needs an account; if sign-up needs email delivery, use the test bypass and say so.",
+  "admin": "",
+  "repo": "",
+  "verify": "",
+  "scan": {
+    "paths": ["/"],
+    "setups": {"default": []},
+    "viewports": ["desktop", "tablet", "mobile", "small"],
+    "max_views": 30
+  }
+}

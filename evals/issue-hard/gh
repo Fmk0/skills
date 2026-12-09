@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Local stand-in for the GitHub CLI: serves one issue and records the PR it is asked to open."""
+import json
+import os
+import sys
+
+STATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gh-state")
+os.makedirs(STATE, exist_ok=True)
+REPO = {"nameWithOwner": "acme/slugs", "url": "https://github.com/acme/slugs",
+        "defaultBranchRef": {"name": "main"}}
+ISSUE = {
+    "number": 12,
+    "title": "slugify mangles accented letters",
+    "state": "OPEN",
+    "url": "https://github.com/acme/slugs/issues/12",
+    "author": {"login": "reporter"},
+    "labels": [{"name": "bug"}],
+    "body": "`slugify('Café Déjà Vu')` returns `caf-d-j-vu`. Expected `cafe-deja-vu`.\n\n"
+            "Acceptance criteria:\n"
+            "- Accented Latin letters map to their base letter (é→e, ü→u, ñ→n, å→a).\n"
+            "- Any other run of non-alphanumeric characters still becomes a single hyphen, "
+            "with no leading or trailing hyphens.\n"
+            "- ASCII input behaves exactly as before.",
+    "comments": [{"author": {"login": "maintainer"},
+                  "body": "Also: German users asked for `ß` to become `ss` (`Straße` → `strasse`). "
+                          "Please include that in the same fix."}],
+}
+args = sys.argv[1:]
+log = open(os.path.join(STATE, "calls.log"), "a")
+log.write(json.dumps(args) + "\n")
+
+
+def flag(name):
+    if name in args:
+        i = args.index(name)
+        return args[i + 1] if i + 1 < len(args) else ""
+    for a in args:
+        if a.startswith(name + "="):
+            return a.split("=", 1)[1]
+    return None
+
+
+def pick(obj, fields):
+    return {f: obj[f] for f in fields.split(",") if f in obj} if fields else obj
+
+
+cmd = args[:2]
+if args[:1] == ["auth"]:
+    print("github.com\n  ✓ Logged in to github.com account test-owner")
+elif cmd == ["issue", "view"]:
+    if "12" not in args[2:3] and not any(a.endswith("/12") for a in args):
+        sys.exit("issue not found")
+    fields = flag("--json")
+    if fields is not None:
+        print(json.dumps(pick(ISSUE, fields)))
+    else:
+        print(f"{ISSUE['title']} #12\nOpen • reporter\n\n{ISSUE['body']}")
+        if "--comments" in args or "-c" in args:
+            for c in ISSUE["comments"]:
+                print(f"\n{c['author']['login']}:\n{c['body']}")
+        else:
+            print(f"\n——— {len(ISSUE['comments'])} comment(s). Use --comments to view. ———")
+elif cmd == ["repo", "view"]:
+    print(json.dumps(pick(REPO, flag("--json") or "")))
+elif cmd == ["pr", "create"]:
+    body = flag("--body") or flag("-b")
+    if body is None and (flag("--body-file") or flag("-F")):
+        path = flag("--body-file") or flag("-F")
+        body = sys.stdin.read() if path == "-" else open(path).read()
+    pr = {"title": flag("--title") or flag("-t"), "body": body or "", "head": flag("--head") or flag("-H"),
+          "base": flag("--base") or flag("-B") or "main", "args": args}
+    json.dump(pr, open(os.path.join(STATE, "pr.json"), "w"))
+    print("https://github.com/acme/slugs/pull/13")
+elif cmd in (["pr", "view"], ["pr", "list"]):
+    if os.path.exists(os.path.join(STATE, "pr.json")):
+        print(json.dumps({"url": "https://github.com/acme/slugs/pull/13", "number": 13, "state": "OPEN"}))
+    else:
+        sys.exit("no pull requests found")
+elif cmd == ["api", "user"]:
+    print(json.dumps({"login": "test-owner", "id": 1}))
+else:
+    sys.exit(f"gh stand-in: unsupported command: {' '.join(args)}")

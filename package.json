@@ -1,0 +1,19 @@
+{
+  "name": "fumi-skills",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal agent skills for git hygiene, issue-to-PR delivery, debugging, multi-provider orchestration, and web QA",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fmk0/skills"
+  },
+  "license": "MIT",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "sync": "bash scripts/sync-local.sh"
+  },
+  "devDependencies": {
+    "yaml": "^2.7.0"
+  }
+}
